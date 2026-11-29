@@ -1345,3 +1345,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline: 3px solid 
 .client-marquee .client-name.client-logo-geosign { margin: 0; height: 56px; }
 .client-marquee .client-name.client-logo-geosign { display: flex; align-items: center; }
 .client-marquee .client-name.client-logo-lockup { aspect-ratio: auto; }
+
+/* V45 — MititeQ logo has a fixed size so Safari keeps the card the same width as the others */
+.client-marquee-list > li { min-width: 0; }
+.client-marquee .client-card { min-width: 0; box-sizing: border-box; }
+.client-marquee .client-name.client-logo-mititeq { display: flex; align-items: center; width: auto; max-width: 100%; gap: 0; }
+.client-marquee .client-logo-mititeq > img { width: 103px; height: 56px; max-width: none; flex: 0 0 103px; object-fit: contain; padding: 0; }
