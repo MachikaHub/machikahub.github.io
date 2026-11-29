@@ -1245,3 +1245,103 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline: 3px solid 
 
 /* V42 */
 .works-disclaimer { text-align: right; }
+
+/* V43 — client logos in one flowing row */
+.client-marquee { position: relative; margin-top: 6px; }
+.client-marquee-viewport {
+  display: flex;
+  overflow: hidden;
+  padding: 6px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+.client-marquee-list {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 18px;
+  margin: 0;
+  padding: 0 18px 0 0;
+  list-style: none;
+  animation: client-marquee var(--marquee-duration, 40s) linear infinite;
+}
+.client-marquee-list > li { flex: 0 0 290px; display: flex; }
+.client-marquee:hover .client-marquee-list,
+.client-marquee.is-paused .client-marquee-list { animation-play-state: paused; }
+@keyframes client-marquee { to { transform: translateX(-100%); } }
+
+.works-section .client-marquee .client-card {
+  width: 100%;
+  min-height: 182px;
+  margin: 0;
+  padding: 24px 26px 22px;
+  background: #fff;
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(20,35,60,.05);
+  text-align: left;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.client-marquee .client-name { min-height: 52px; display: flex; align-items: center; }
+.client-marquee .client-name.client-logo-lockup,
+.client-marquee .client-name.client-logo-geosign { display: block; min-height: 0; margin: 8px 0; }
+.client-marquee .client-caption { margin-top: auto; }
+.client-logo-livesense > img { display: block; width: 150px; height: auto; }
+
+.client-marquee-toggle {
+  display: block;
+  margin: 14px 0 0 auto;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: .74rem;
+  font-weight: 700;
+  color: #566273;
+  background: rgba(255,255,255,.9);
+  border: 1px solid #d4d9e0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.client-marquee-toggle:hover { color: var(--navy); border-color: #aeb7c3; }
+.client-marquee-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Reduced motion: no flowing, swipe sideways instead */
+.client-marquee.is-static .client-marquee-viewport { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none; }
+.client-marquee.is-static .client-marquee-list { animation: none; }
+.client-marquee.is-static .client-marquee-list > li { scroll-snap-align: start; }
+.client-marquee.is-static .client-marquee-clone { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-list { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .client-marquee-list { gap: 12px; padding-right: 12px; }
+  .client-marquee-list > li { flex-basis: 250px; }
+  .works-section .client-marquee .client-card { min-height: 170px; padding: 20px 20px 18px; }
+  .client-logo-livesense > img { width: 136px; }
+}
+.works-section .client-marquee .client-card { min-height: 158px; }
+@media (max-width: 600px) { .works-section .client-marquee .client-card { min-height: 150px; } }
+
+/* V44 — tighter client cards, logo-only MititeQ, form button */
+.works-section .client-marquee .client-card { min-height: 0; gap: 10px; justify-content: flex-start; }
+.client-marquee .client-caption { margin-top: 0; }
+.client-marquee .client-name { min-height: 48px; }
+.client-marquee .client-logo-mititeq > img { width: 132px; max-width: none; flex: 0 0 132px; }
+.contact-form-cta { margin: 36px auto 0; text-align: center; }
+.contact-form-cta .contact-main-cta { display: inline-flex; }
+
+/* V44 — tighter client cards, logo-only MititeQ, form button */
+.works-section .client-marquee .client-card { min-height: 0; gap: 10px; justify-content: flex-start; }
+.client-marquee .client-caption { margin-top: 0; }
+.client-marquee .client-name { min-height: 48px; }
+.client-marquee .client-logo-mititeq > img { width: 132px; max-width: none; flex: 0 0 132px; }
+.contact-form-cta { margin: 36px auto 0; text-align: center; }
+.contact-form-cta .contact-main-cta { display: inline-flex; }
+.client-marquee .client-name { height: 56px; min-height: 0; }
+.client-marquee .client-logo-mititeq > img { width: auto; height: 56px; flex: 0 0 auto; padding: 2px; }
+.contact-form-cta .form-note { margin-top: 16px; }
+.client-marquee .client-name.client-logo-lockup,
+.client-marquee .client-name.client-logo-geosign { margin: 0; height: 56px; }
+.client-marquee .client-name.client-logo-geosign { display: flex; align-items: center; }
+.client-marquee .client-name.client-logo-lockup { aspect-ratio: auto; }

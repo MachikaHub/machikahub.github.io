@@ -114,7 +114,7 @@
   if (!window.requestAnimationFrame ||
       (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
 
-  const pending = new Set(document.querySelectorAll('#works .client-grid, #about .about-photo'));
+  const pending = new Set(document.querySelectorAll('#about .about-photo'));
   if (!pending.size) return;
   for (const el of pending) el.classList.add('is-settle-pending');
   let frame = 0;
@@ -192,4 +192,26 @@
     });
   }, {rootMargin: '0px 0px -12% 0px', threshold: 0.2});
   cards.forEach(card => observer.observe(card));
+})();
+
+// V43 — client logos flow sideways; the button (and hover) pauses them.
+(() => {
+  const marquee = document.querySelector('[data-marquee]');
+  if (!marquee) return;
+  const list = marquee.querySelector('.client-marquee-list');
+  const button = marquee.querySelector('.client-marquee-toggle');
+  const label = marquee.querySelector('.client-marquee-toggle-label');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { marquee.classList.add('is-static'); if (button) button.hidden = true; return; }
+  const setSpeed = () => {
+    // about 45px per second, whatever the screen width
+    marquee.style.setProperty('--marquee-duration', Math.max(20, list.scrollWidth / 45) + 's');
+  };
+  setSpeed();
+  window.addEventListener('resize', setSpeed, {passive: true});
+  if (button) button.addEventListener('click', () => {
+    const paused = marquee.classList.toggle('is-paused');
+    button.setAttribute('aria-pressed', String(paused));
+    label.textContent = paused ? '再生' : '一時停止';
+  });
 })();
